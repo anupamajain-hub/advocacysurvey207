@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Advocacy Survey — Grades 7 &amp; 8</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f5f4f0;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 2rem 1rem;
+      color: #1a1a1a;
+    }
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+      padding: 2.5rem 2rem;
+      width: 100%;
+      max-width: 660px;
+    }
+    .brand {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #7F77DD;
+      margin-bottom: 0.4rem;
+    }
+    h1 {
+      font-size: 24px;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 0.4rem;
+    }
+    .subtitle {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+    .progress-bar {
+      height: 5px;
+      background: #ebebeb;
+      border-radius: 3px;
+      margin-bottom: 2rem;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #7F77DD;
+      border-radius: 3px;
+      transition: width 0.4s ease;
+    }
+    .q-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 0.5rem;
+    }
+    .q-text {
+      font-size: 17px;
+      color: #1a1a1a;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 1.5rem;
+    }
+    .yn-btn {
+      flex: 1;
+      padding: 13px;
+      border: 1.5px solid #ddd;
+      border-radius: 10px;
+      background: #fff;
+      color: #1a1a1a;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .yn-btn:hover { background: #f5f4f0; }
+    .yn-btn.selected-yes { background: #EEEDFE; border-color: #7F77DD; color: #3C3489; }
+    .yn-btn.selected-no  { background: #E1F5EE; border-color: #1D9E75; color: #085041; }
+    .followup-box {
+      background: #f9f8ff;
+      border-left: 3px solid #7F77DD;
+      border-radius: 0 10px 10px 0;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      animation: fadeIn 0.3s ease;
+    }
+    .followup-label {
+      font-size: 11px;
+      color: #7F77DD;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.4rem;
+    }
+    .followup-text {
+      font-size: 14px;
+      color: #333;
+      line-height: 1.65;
+    }
+    .next-btn {
+      width: 100%;
+      padding: 13px;
+      background: #7F77DD;
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .next-btn:hover { background: #534AB7; }
+    .next-btn:disabled { opacity: 0.35; cursor: default; }
+    .results { animation: fadeIn 0.4s ease; }
+    .result-header { font-size: 22px; font-weight: 600; color: #1a1a1a; margin-bottom: 0.4rem; }
+    .result-sub { font-size: 14px; color: #666; margin-bottom: 1.5rem; line-height: 1.6; }
+    .section-divider {
+      font-size: 11px;
+      color: #999;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin: 1.5rem 0 0.75rem;
+      border-top: 1px solid #ebebeb;
+      padding-top: 1rem;
+    }
+    .trait-card {
+      background: #fff;
+      border: 1px solid #ebebeb;
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 10px;
+    }
+    .trait-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .trait-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .trait-name { font-size: 14px; font-weight: 600; color: #1a1a1a; }
+    .trait-score { margin-left: auto; font-size: 12px; color: #999; }
+    .trait-desc { font-size: 13px; color: #555; line-height: 1.55; }
+    .faded { opacity: 0.65; }
+    .restart-btn {
+      margin-top: 1.5rem;
+      width: 100%;
+      padding: 12px;
+      border: 1.5px solid #ddd;
+      border-radius: 10px;
+      background: transparent;
+      color: #555;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .restart-btn:hover { background: #f5f4f0; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 480px) {
+      .card { padding: 1.5rem 1.25rem; }
+      h1 { font-size: 20px; }
+      .q-text { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="brand">Grades 7 &amp; 8 &mdash; Advocacy Education</div>
+  <h1>What kind of advocate are you?</h1>
+  <p class="subtitle">There are no right or wrong answers here. Answer honestly and you'll learn about your own advocacy style &mdash; the strengths you already have and the skills you can grow.</p>
+  <div class="progress-bar"><div class="progress-fill" id="prog"></div></div>
+  <div id="main"></div>
+</div>
+
+<script>
+const questions = [
+  {
+    text: "I usually have strong opinions, but I tend to keep them to myself.",
+    followup: {
+      yes: "That's really common! Think about a time you wanted to speak up — in class, with friends, or online. What held you back? Sometimes starting small, like sharing with one trusted friend first, can help build confidence.",
+      no: "Being willing to share your views is a real strength! Think about a time you spoke up about something. How did it feel, and how did others respond?"
+    }
+  },
+  {
+    text: "I can usually understand why someone thinks differently than me, even if I disagree with them.",
+    followup: {
+      yes: "That's a great skill! Can you think of a time a classmate or friend had a different opinion and you could see their side? How did that change the conversation?",
+      no: "It can be hard to see things from another person's point of view, especially on topics you care about. Is there a topic where you've found it really difficult to understand someone else's perspective?"
+    }
+  },
+  {
+    text: "I get frustrated when things take a long time to change or improve.",
+    followup: {
+      yes: "That energy can actually be really motivating! Think about something at school or in your community you wish would change faster. What's one small step that could move things forward right now?",
+      no: "Being patient with slow progress is a real strength in making change. How do you stay positive and keep going when results take a while to show up?"
+    }
+  },
+  {
+    text: "I prefer working on group projects rather than doing things on my own.",
+    followup: {
+      yes: "Teamwork is powerful! Think about the best group you've ever worked with — a class project, a sports team, a club. What made it work so well?",
+      no: "Working independently has real strengths too. Can you think of a cause or issue where you might want to team up with others, even if you usually prefer working alone?"
+    }
+  },
+  {
+    text: "If I had a complaint about something at school, I'd rather send a message or email than talk to someone face-to-face.",
+    followup: {
+      yes: "Written messages can be powerful — you can think carefully about what you want to say. Have you ever written something (a note, a comment, a post) that got a real response or made a difference?",
+      no: "Talking face-to-face takes courage. Think about a time you spoke up directly to a teacher, coach, or friend about something that bothered you. What happened?"
+    }
+  },
+  {
+    text: "I think most arguments or disagreements have two sides that both deserve to be heard.",
+    followup: {
+      yes: "Seeing both sides helps you make stronger arguments. Can you think of an issue at school or in the news where understanding the other side actually helped you think it through better?",
+      no: "Some issues really do feel one-sided! When someone disagrees with you on something you feel is clear-cut, how do you respond? Do you try to explain your view or just move on?"
+    }
+  },
+  {
+    text: "I believe that if people are given the right information, most of them will make good choices.",
+    followup: {
+      yes: "That kind of optimism is at the heart of education and advocacy! Have you ever shared information with someone that actually changed their mind or helped them make a better decision?",
+      no: "You might be onto something — people are often influenced by more than just facts. What do you think actually changes someone's mind or gets them to act differently?"
+    }
+  },
+  {
+    text: "I tend to feel things deeply and care a lot about how others are feeling.",
+    followup: {
+      yes: "Being tuned in to others' emotions helps you connect with people and understand what really matters to them. How do you take care of yourself when you're feeling a lot of emotions about something you care about?",
+      no: "Being able to stay calm and think clearly is a real asset. Even if you don't feel things as intensely, do you find it easy to notice when others are upset or struggling?"
+    }
+  },
+  {
+    text: "Before I make a decision, I like to gather as much information as possible.",
+    followup: {
+      yes: "Doing your research makes your arguments much stronger! Think about a time you looked into an issue before forming your opinion. Did anything surprise you?",
+      no: "Sometimes you have to act quickly with limited information. How do you decide when you know enough to speak up or take action?"
+    }
+  },
+  {
+    text: "I consider myself an organized person — I keep track of tasks, deadlines, and plans.",
+    followup: {
+      yes: "Organization is a superpower in advocacy! What tools or habits do you use to stay on top of things — lists, a planner, reminders on your phone?",
+      no: "Many great advocates struggle with organization. If you were working on a project you really cared about — like a petition or a school campaign — what's one thing you could do to stay on track?"
+    }
+  },
+  {
+    text: "When I see something unfair happening — at school, online, or in my community — I want to do something about it.",
+    followup: {
+      yes: "That instinct is the heart of being an advocate! Think of the last time you saw something unfair. Did you do anything? What happened, or what stopped you?",
+      no: "Some people prefer to think carefully before getting involved. What would it take for a situation to feel serious enough that you'd want to step in?"
+    }
+  },
+  {
+    text: "In group situations, I usually end up taking the lead.",
+    followup: {
+      yes: "Leadership takes confidence and responsibility. Have you ever led a group through something difficult — a disagreement, a hard decision, a stressful situation? What did you learn?",
+      no: "Supporting others and contributing without needing to be in charge is just as important. What kinds of roles feel most comfortable and meaningful to you in a group?"
+    }
+  },
+  {
+    text: "I'm comfortable doing things differently from my friends or going against what's popular.",
+    followup: {
+      yes: "Independent thinking is a really important quality for anyone who wants to create change. Has there been a time when you stood by something even though it wasn't the popular opinion? How did it go?",
+      no: "Most of us care what our friends and peers think — that's totally normal. Can you think of a cause or situation that would feel important enough to you that you'd be willing to stand out?"
+    }
+  },
+  {
+    text: "I usually feel comfortable saying what I think, even in front of a group.",
+    followup: {
+      yes: "Being able to speak up in front of others is a powerful skill. Are there situations where it feels harder — like talking to adults, speaking in large groups, or addressing someone you disagree with?",
+      no: "Lots of people feel nervous speaking up, even adults! What would make it easier for you to share your opinion — smaller groups, more preparation, a topic you really care about?"
+    }
+  },
+  {
+    text: "I'm good at imagining how a situation feels from someone else's point of view.",
+    followup: {
+      yes: "Empathy is one of the most powerful tools an advocate has. Think of a time you really understood what someone else was going through. How did that help you respond to them?",
+      no: "This is a skill that grows with practice. When you're trying to understand someone else's experience, what helps — asking questions, listening carefully, or something else?"
+    }
+  },
+  {
+    text: "I prefer to help out behind the scenes rather than be the one in the spotlight.",
+    followup: {
+      yes: "Behind-the-scenes contributions — organizing, researching, supporting others — are what make every campaign actually work. What kind of behind-the-scenes role feels most natural to you?",
+      no: "Taking a visible role takes real courage. Think about a time you were 'out front' on something — a presentation, a performance, a debate. How did you prepare yourself?"
+    }
+  },
+  {
+    text: "Once I've made up my mind about something, it usually takes a lot to change it.",
+    followup: {
+      yes: "Having strong convictions can be a real strength — it means you won't be easily pushed around. Has there ever been a time when new information or a conversation actually did change your mind? What made you listen?",
+      no: "Being open to changing your view is a sign of intellectual honesty. How do you make sure you're genuinely reconsidering something — rather than just going along with what others think?"
+    }
+  },
+  {
+    text: "There aren't many issues or causes that I feel really strongly about.",
+    followup: {
+      yes: "That's okay — a lot of people feel this way at your age! Is there anything — even something small, like something at your school or in your neighbourhood — that bugs you and makes you think 'someone should fix this'?",
+      no: "Having things you care deeply about gives you real energy to make a difference. What's the issue or cause you feel most passionate about right now?"
+    }
+  },
+  {
+    text: "I try to stay open to new ideas, even on topics I already have opinions about.",
+    followup: {
+      yes: "Open-mindedness makes you a more persuasive and trustworthy advocate, because people can see you're being fair. Has an open conversation ever shifted how you thought about something?",
+      no: "It's hard to stay open when you feel strongly about something. How do you tell the difference between a belief you've really thought through versus one you've never questioned?"
+    }
+  },
+  {
+    text: "I think causes are more likely to succeed when lots of people get involved and support them.",
+    followup: {
+      yes: "You're right that numbers matter in many situations! Think about a time you saw a group of people make something happen that one person couldn't have done alone. What made the group effective?",
+      no: "Sometimes a small group of determined people creates huge change. Can you think of an example — from history, your community, or even your school — where a few people made a big difference?"
+    }
+  },
+  {
+    text: "When I commit to something — a project, a promise, a goal — I usually follow through, even when it gets hard.",
+    followup: {
+      yes: "Follow-through builds trust and makes you someone others can count on. Think about a commitment you kept even when it was difficult. What kept you going?",
+      no: "It's honest to recognize when follow-through is tough for you. What kinds of commitments are hardest to stick with? What would make it easier?"
+    }
+  },
+  {
+    text: "My friends would probably say I'm a good listener.",
+    followup: {
+      yes: "Listening well is one of the most important — and underrated — skills in advocacy. When you're really listening to someone, what do you do that helps them feel heard?",
+      no: "Listening is a skill anyone can get better at. What's one habit you could try — like putting your phone down, making eye contact, or asking a follow-up question — to become a stronger listener?"
+    }
+  }
+];
+
+const traits = [
+  { name: "Communicator", qs: [0, 4, 13], color: "#7F77DD", desc: "You're willing to share your views and speak up for what you believe in. Communicators are the voice of a cause." },
+  { name: "Empath & listener", qs: [1, 7, 14, 21], color: "#1D9E75", desc: "You tune in to how others feel and can see things from their point of view — a key skill for connecting with the people you want to help." },
+  { name: "Strategist", qs: [2, 8, 16, 19], color: "#378ADD", desc: "You think carefully, do your research, and plan before acting. Every successful campaign needs people who think things through." },
+  { name: "Collaborator", qs: [3, 11, 19], color: "#D85A30", desc: "You believe in the power of working together and know that a team can accomplish things no individual can alone." },
+  { name: "Big-picture thinker", qs: [5, 6, 18], color: "#BA7517", desc: "You consider different perspectives and believe that sharing information and ideas can actually change minds." },
+  { name: "Resilient & committed", qs: [20, 17, 10], color: "#3B6D11", desc: "You stick with things even when they're hard. Making real change takes time, and your persistence makes a difference." },
+];
+
+let answers = [];
+let current = 0;
+
+function render() {
+  const main = document.getElementById('main');
+  const pct = Math.round((current / questions.length) * 100);
+  document.getElementById('prog').style.width = pct + '%';
+  if (current >= questions.length) { showResults(); return; }
+
+  const q = questions[current];
+  const ans = answers[current];
+
+  main.innerHTML = `
+    <div style="animation: fadeIn 0.3s ease">
+      <div class="q-label">Question ${current + 1} of ${questions.length}</div>
+      <div class="q-text">${q.text}</div>
+      <div class="btn-row">
+        <button class="yn-btn ${ans === 'yes' ? 'selected-yes' : ''}" onclick="answer('yes')">Yes</button>
+        <button class="yn-btn ${ans === 'no' ? 'selected-no' : ''}" onclick="answer('no')">No</button>
+      </div>
+      ${ans ? `<div class="followup-box">
+        <div class="followup-label">Think about this</div>
+        <div class="followup-text">${q.followup[ans]}</div>
+      </div>` : ''}
+      <button class="next-btn" ${!ans ? 'disabled' : ''} onclick="next()">
+        ${current < questions.length - 1 ? 'Next question &rarr;' : 'See my results &rarr;'}
+      </button>
+    </div>`;
+}
+
+function answer(val) { answers[current] = val; render(); }
+function next() { current++; render(); }
+
+function showResults() {
+  document.getElementById('prog').style.width = '100%';
+  const main = document.getElementById('main');
+
+  const scored = traits.map(t => {
+    const yes = t.qs.filter(i => answers[i] === 'yes').length;
+    return { ...t, score: yes };
+  }).sort((a, b) => (b.score / b.qs.length) - (a.score / a.qs.length));
+
+  main.innerHTML = `<div class="results">
+    <div class="result-header">Your advocacy style</div>
+    <div class="result-sub">There's no perfect score — every style brings something valuable. Here are your strongest tendencies and some areas to explore.</div>
+    <div class="section-divider">Your top strengths</div>
+    ${scored.slice(0, 3).map(t => `
+      <div class="trait-card">
+        <div class="trait-top">
+          <div class="trait-dot" style="background: ${t.color}"></div>
+          <div class="trait-name">${t.name}</div>
+          <div class="trait-score">${t.score}/${t.qs.length}</div>
+        </div>
+        <div class="trait-desc">${t.desc}</div>
+      </div>`).join('')}
+    <div class="section-divider">Areas to grow</div>
+    ${scored.slice(3).map(t => `
+      <div class="trait-card faded">
+        <div class="trait-top">
+          <div class="trait-dot" style="background: ${t.color}; opacity: 0.5"></div>
+          <div class="trait-name" style="color: #777">${t.name}</div>
+          <div class="trait-score">${t.score}/${t.qs.length}</div>
+        </div>
+        <div class="trait-desc">${t.desc}</div>
+      </div>`).join('')}
+    <button class="restart-btn" onclick="restart()">&#8635; Retake the survey</button>
+  </div>`;
+}
+
+function restart() { answers = []; current = 0; render(); }
+render();
+</script>
+</body>
+</html>
